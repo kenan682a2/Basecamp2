@@ -1,0 +1,272 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+ 
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+.content {
+  flex: 1;
+}
+
+h1 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.created-by {
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.description {
+  margin-bottom: 1.5rem;
+}
+
+.members {
+  margin-bottom: 2rem;
+}
+
+.member {
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 1rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.section-row {
+  display: flex;
+  gap: 0.5rem;
+}   
+
+.file-input-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.file-input-group input[type="text"] {
+  flex: 1;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+.btn-yellow {
+  background: #f59e0b;
+  color: black;
+}
+
+.btn-teal {
+  background: #14b8a6;
+  color: white;
+}
+
+.btn-browse {
+  background: #e5e7eb;
+  color: black;
+}
+
+.btn-upload {
+  background: #f59e0b;
+  color: black;
+  padding: 0.5rem 0.75rem;
+}
+
+.project-page { position: relative; min-height: 100vh;  }
+
+.project-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 20;
+}
+
+.project-toolbar .btn {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.project-toolbar form { display: inline-block; margin: 0; }
+.project-toolbar button.btn-danger { padding: 0.35rem 0.6rem; }
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn:hover {
+  opacity: 0.95;
+}
+
+.btn-teal {
+  background: #14b8a6 !important;
+  color: #fff !important;
+  border-color: #0f766e !important;
+}
+
+.btn-danger {
+  background: #ef4444 !important;
+  color: #fff !important;
+  border-color: #dc2626 !important;
+}
+
+.form-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Page layout: center content, right sidebar */
+.project-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.content {
+  background: transparent;
+  grid-column: 1 / 2;
+  max-width: 560px;
+  margin: 3rem auto 0 0; /* push content down and align left column */
+}
+
+h1 {
+  font-size: 2rem;
+  text-align: left;
+  margin-bottom: 0.25rem;
+}
+
+.created-by {
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.description {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.input-group,
+.file-upload {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+}
+
+.file-upload .file-label {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.btn-yellow {
+  background: #f59e0b;
+  color: black;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  border: none;
+}
+
+.btn-browse, .btn-upload, .btn-yellow {
+  cursor: pointer;
+}
+
+/* Sidebar styling */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  grid-column: 2 / 3;
+  margin-top: 3rem;
+}
+
+.sidebar button, .sidebar .btn-teal, .sidebar a.btn-yellow {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: none;
+}
+
+.sidebar a.btn-yellow {
+  display: block;
+  text-decoration: none;
+}
+
+.sidebar .btn-yellow {
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 1rem;
+}
+
+@media (max-width: 900px) {
+  .project-page {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    order: 99;
+  }
+}

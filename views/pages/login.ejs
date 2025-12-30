@@ -1,0 +1,21 @@
+<div class="main-up">
+	<img id="img1" src="/image/image.png" alt="people" />
+	<p>Login</p>
+</div>
+
+<div class="form">
+	<form method="POST">
+		<% if (typeof error !== 'undefined' && error) { %>
+			<p style="color: red;"><%= error %></p>
+		<% } %>
+		<label for="email">Email</label>
+		<input type="email" name="email" />
+
+		<label for="password">Password</label>
+		<input type="password" name="password" />
+
+		<button type="submit">Login</button>
+
+		<p>Not a member? <a href="/auth/signup">Sign Up</a></p>
+	</form>
+</div>

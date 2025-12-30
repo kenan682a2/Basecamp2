@@ -1,0 +1,21 @@
+<div class="project-page">
+  <div class="content" role="main">
+    <h1>Edit discussion</h1>
+    <p class="created-by">Project: <a href="/projects/<%= project.id %>"><%= project.title %></a></p>
+
+    <div class="section">
+      <form method="POST" action="/projects/<%= project.id %>/threads/<%= thread.id %>/edit" style="display:flex; flex-direction:column; gap:10px;">
+        <label>Title</label>
+        <input type="text" name="title" required value="<%= thread.title %>" />
+        <div class="section-row">
+          <button class="btn-yellow" type="submit">Save</button>
+          <a class="btn" href="/projects/<%= project.id %>/threads/<%= thread.id %>">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <a class="btn btn-yellow" href="/projects/<%= project.id %>/threads/<%= thread.id %>">Back to discussion</a>
+  </aside>
+</div>

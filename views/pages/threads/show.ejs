@@ -1,0 +1,61 @@
+<div class="project-page">
+  <div class="content" role="main">
+    <h1><%= thread.title %></h1>
+    <p class="created-by">Project: <a href="/projects/<%= project.id %>"><%= project.title %></a></p>
+
+    <div class="section">
+      <strong>Messages:</strong>
+      <div style="margin-top:8px;">
+        <% if (messages && messages.length) { %>
+          <% messages.forEach(function(m) { %>
+            <div style="padding:10px; border:1px solid #e5e7eb; border-radius:6px; margin-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <div style="color:#666; font-size:0.9em;">
+                  <%= (m.author && (m.author.name || m.author.email)) ? (m.author.name || m.author.email) : 'User' %>
+                </div>
+              </div>
+              <div style="margin-top:6px; white-space:pre-wrap;"><%= m.body %></div>
+
+              <% const canManage = user && (user.isAdmin || canEditThread || (currentUserId && currentUserId === m.userId)) %>
+              <% if (canManage) { %>
+                <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                  <form method="POST" action="/projects/<%= project.id %>/threads/<%= thread.id %>/messages/<%= m.id %>/edit" style="display:flex; gap:6px; flex:1; min-width:260px;">
+                    <input type="text" name="body" value="<%= m.body %>" style="flex:1;" />
+                    <button class="btn" type="submit">Update</button>
+                  </form>
+                  <form method="POST" action="/projects/<%= project.id %>/threads/<%= thread.id %>/messages/<%= m.id %>/delete" onsubmit="return confirm('Delete message?');" style="margin:0;">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                  </form>
+                </div>
+              <% } %>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p style="color:#666;">No messages yet.</p>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (canPostMessage) { %>
+      <div class="section">
+        <label>Post a message</label>
+        <form method="POST" action="/projects/<%= project.id %>/threads/<%= thread.id %>/messages" style="display:flex; flex-direction:column; gap:10px;">
+          <textarea name="body" rows="4" required placeholder="Write your message..."></textarea>
+          <div class="section-row">
+            <button class="btn-yellow" type="submit">Post</button>
+          </div>
+        </form>
+      </div>
+    <% } %>
+  </div>
+
+  <aside class="sidebar">
+    <a class="btn btn-yellow" href="/projects/<%= project.id %>">Back to project</a>
+    <% if (canEditThread) { %>
+      <a class="btn" href="/projects/<%= project.id %>/threads/<%= thread.id %>/edit">Edit discussion</a>
+      <form method="POST" action="/projects/<%= project.id %>/threads/<%= thread.id %>/delete" onsubmit="return confirm('Delete discussion?');" style="margin:0;">
+        <button class="btn btn-danger" type="submit">Delete</button>
+      </form>
+    <% } %>
+  </aside>
+</div>

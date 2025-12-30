@@ -1,0 +1,23 @@
+<section id='allprojects'>
+	<h1>Projects</h1>
+	<div class="sortprojects">
+		<div class="allb">
+			<button id='all-btn'><i class="fas fa-compass"></i> All projects</button>
+			<button id='crt-btn'><i class="fas fa-pen"></i>Created by me</button>
+			<button id='shr-btn'><i class="far fa-user-group"></i>Shared with me</button>
+		</div>
+
+	</div>
+	<div class="project-cards">
+		<% if (projects && projects.length) { %>
+			<% projects.forEach(function(project) { %>
+				<% var isOwned = (typeof user !== 'undefined' && user && project.ownerEmail === user.email); %>
+				<% var isShared = (typeof sharedProjects !== 'undefined' && sharedProjects && sharedProjects.find(function(p){ return p.id === project.id; })); %>
+				<%- include("../../partials/projectCard", { project: project, isOwned: !!isOwned, isShared: !!isShared }) %>
+			<% }); %>
+		<% } else { %>
+			<p>No projects yet. <a href="/projects/add">Create one</a>.</p>
+		<% } %>
+	</div>
+    <script src="/js/projects.js"></script>
+</section>

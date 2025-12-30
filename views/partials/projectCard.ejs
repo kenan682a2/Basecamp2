@@ -1,0 +1,47 @@
+<a class="project-link" href="#" style="text-decoration:none; color:inherit;" data-project-id="<%= project ? project.id : '' %>" data-owned="<%= typeof isOwned !== 'undefined' ? isOwned : false %>" data-shared="<%= typeof isShared !== 'undefined' ? isShared : false %>" onclick="event.preventDefault(); if(event.target.closest('button, form')) return; window.location='/projects/<%= project ? project.id : '123' %>';">
+  <div class="pc">
+    <div class="pc__header">
+      <div class="pc__header-left">
+        <span class="pc__title"><%= project ? project.title : 'Project Title' %></span>
+
+        <span class="pc__email">
+          <i class="fa-solid fa-envelope pc__email-icon"></i>
+          <%= project ? project.ownerEmail : 'user@example.com' %>
+        </span>
+      </div>
+
+      <button type="button" class="pc__settings-btn" onclick="event.stopPropagation(); window.location='/projects/<%= project ? project.id : '123' %>/edit';">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </div> 
+
+    <div class="pc__content">
+      <p class="pc__description">
+        <%= project ? project.description : 'This is a sample project description. Details of the project go here.' %>
+      </p>
+
+      <div class="pc__actions">
+        <div class="pc__icon-group">
+
+          <div class="pc_icons">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <button class="pc__icon-btn">1</button>
+
+          <div class="pc_icons">
+            <i class="fa-regular fa-comment"></i>
+          </div>
+
+          <button class="pc__icon-btn">2</button>
+        </div>
+
+        <form method="POST" action="/projects/<%= project ? project.id : '123' %>/delete" style="display:inline" onclick="event.stopPropagation();">
+          <button type="submit" class="pc__delete-btn">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</a>

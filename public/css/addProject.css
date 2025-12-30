@@ -1,0 +1,71 @@
+.add-project {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.add-project h2 {
+  font-size: 40px;
+  text-align: center;
+}
+
+.add-project form {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.add-project form input {
+  width: 100%;
+  border: 1px solid rgba(203, 213, 225, 0.6);
+  padding: 12px;
+}
+
+.add-project form input:focus {
+  outline: none;
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1),
+    0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.add-project form textarea {
+  width: 100%;
+  border-radius: 6px;
+  padding: 12px;
+  resize: vertical;
+  min-height: 80px;
+  border: 1px solid rgba(203, 213, 225, 0.6);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+.add-project form textarea:focus {
+  outline: none;
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1),
+    0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.add-project button {
+  width: max-content;
+  cursor: pointer;
+  gap: 5px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: none;
+  transition: 0.5s;
+  background: rgb(126, 126, 126);
+  color: white;
+  align-self: center;
+}
+
+.add-project button:hover {
+  background-color: rgb(75, 75, 75);
+}

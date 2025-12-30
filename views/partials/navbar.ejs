@@ -1,0 +1,39 @@
+<div class="nav-all">
+  <a href="/projects">
+    <div class="nav-logo">
+      <img src="/image/image.png" alt="" />
+    </div>
+  </a>
+
+  <div class="nav-right">
+    <a href="/projects/add">
+      <div class="nav-add-btn">
+        <i class="fa-solid fa-plus"></i>
+        <p>Add Project</p>
+      </div>
+    </a>
+
+    <a href="/projects">
+      <div class="nav-edit-profile">
+        <i class="fa-solid fa-gear"></i>
+        <p>Edit Profile</p>
+      </div>
+    </a>
+
+    <% if (typeof user !== 'undefined' && user && user.isAdmin) { %>
+    <a href="/admin">
+      <div class="nav-admin">
+        <i class="fa-solid fa-shield"></i>
+        <p>Admin</p>
+      </div>
+    </a>
+    <% } %>
+
+    <a href="/auth/logout">
+      <div class="nav-logout">
+        <i class="fa-solid fa-door-closed"></i>
+        <p>Log Out</p>
+      </div>
+    </a>
+  </div>
+</div>

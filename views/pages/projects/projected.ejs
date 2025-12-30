@@ -1,0 +1,145 @@
+<div class="project-page">
+
+
+  <div class="content" role="main" aria-labelledby="project-title">
+    <h1 id="project-title"><%= project ? project.title : 'Project' %></h1>
+        <!-- Title moved above for accessibility -->
+        <p class="created-by">Created by: <%= project ? project.ownerEmail : '' %></p>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+          <p style="color:red;"><%= error %></p>
+        <% } %>
+        <% if (typeof success !== 'undefined' && success) { %>
+          <p style="color:green;"><%= success %></p>
+        <% } %>
+        
+        <p class="description"><%= project ? project.description : '' %></p>
+        
+        <div class="section" id="members">
+            <strong>Members:</strong>
+            <div>
+              <p><%= project ? project.ownerEmail : '' %> (Owner)</p>
+              <% if (typeof members !== 'undefined' && members && members.length) { %>
+                <% members.forEach(function(m) { %>
+                  <p><%= m.email %><% if (m.name) { %> (<%= m.name %>)<% } %></p>
+                <% }) %>
+              <% } %>
+            </div>
+        </div>
+
+        <% if (typeof isOwner !== 'undefined' && isOwner) { %>
+          <div class="section">
+              <label>Add member (email)</label>
+              <div class="section-row">
+                <form method="POST" action="/projects/<%= project.id %>/members" style="display:flex; gap:10px; width:100%;">
+                  <input type="email" name="email" placeholder="member@email.com" required style="flex:1;" />
+                  <button class="btn-yellow" type="submit">Add Member</button>
+                </form>
+              </div>
+          </div>
+        <% } %>
+
+        <div class="section" id="topics">
+            <label>Add new discussion</label>
+            <% if (typeof canCreateThread !== 'undefined' && canCreateThread) { %>
+              <div class="section-row">
+                <a class="btn btn-yellow" href="/projects/<%= project.id %>/threads/new">New discussion</a>
+              </div>
+            <% } else { %>
+              <div class="section-row">
+                <p style="color:#666;">Only project admin can create a discussion.</p>
+              </div>
+            <% } %>
+        </div>
+
+        <div class="section">
+          <strong>Discussions:</strong>
+          <div style="margin-top:8px;">
+            <% if (typeof threads !== 'undefined' && threads && threads.length) { %>
+              <% threads.forEach(function(t) { %>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px; border:1px solid #e5e7eb; border-radius:6px; margin-bottom:8px;">
+                  <div>
+                    <a href="/projects/<%= project.id %>/threads/<%= t.id %>"><%= t.title %></a>
+                  </div>
+                  <% if (typeof canCreateThread !== 'undefined' && canCreateThread) { %>
+                    <div style="display:flex; gap:6px;">
+                      <a class="btn" href="/projects/<%= project.id %>/threads/<%= t.id %>/edit">Edit</a>
+                      <form method="POST" action="/projects/<%= project.id %>/threads/<%= t.id %>/delete" onsubmit="return confirm('Delete discussion?');" style="margin:0;">
+                        <button class="btn btn-danger" type="submit">Delete</button>
+                      </form>
+                    </div>
+                  <% } %>
+                </div>
+              <% }) %>
+            <% } else { %>
+              <p style="color:#666;">No discussions yet.</p>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="section" id="tasks">
+            <label>Add new task</label>
+            <div class="section-row">
+                            <input type="text" />
+            <button class="btn-yellow">new task</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <strong>Tasks:</strong>
+        </div>
+
+        <div class="section" id="attachments">
+            <label>Add attachments:</label>
+            <form method="POST" action="/projects/<%= project.id %>/attachments" enctype="multipart/form-data" class="file-upload" style="margin-top:8px;">
+              <input type="file" id="file" name="attachments" multiple />
+              <button class="btn-upload" type="submit">Upload</button>
+            </form>
+        </div>
+
+        <div class="section">
+          <strong>Attachments:</strong>
+          <div style="margin-top:8px;">
+            <% if (typeof attachments !== 'undefined' && attachments && attachments.length) { %>
+              <% attachments.forEach(function(a) { %>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px; border:1px solid #e5e7eb; border-radius:6px; margin-bottom:8px;">
+                  <div style="overflow:hidden;">
+                    <a href="<%= a.url %>" target="_blank" rel="noopener noreferrer"><%= a.originalName %></a>
+                    <div style="color:#666; font-size:0.85em;">Type: <%= a.mimeType %> | Size: <%= a.size %> bytes</div>
+                  </div>
+                  <% if (user && (user.isAdmin || isOwner || isProjectAdmin || (typeof currentUserId !== 'undefined' && currentUserId && a.userId === currentUserId))) { %>
+                    <form method="POST" action="/projects/<%= project.id %>/attachments/<%= a.id %>/delete" onsubmit="return confirm('Delete attachment?');" style="margin:0;">
+                      <button class="btn btn-danger" type="submit">Delete</button>
+                    </form>
+                  <% } %>
+                </div>
+              <% }) %>
+            <% } else { %>
+              <p style="color:#666;">No attachments yet.</p>
+            <% } %>
+          </div>
+        </div>
+
+
+    </div>
+
+    <aside class="sidebar">
+        <a class="btn-yellow" href="#members">Members</a>
+        <a class="btn-yellow" href="#topics">Topics</a>
+        <a class="btn-yellow" href="#tasks">Tasks</a>
+        <a class="btn-yellow" href="#attachments">Attachments</a>
+    </aside>
+</div>
+
+<script>
+  
+  (function(){
+    try {
+      const list = document.getElementById('allprojects');
+      if (list && list !== document.querySelector('.project-page')) {
+        list.remove();
+        console.warn('Removed leftover projects list to avoid duplicate content');
+      }
+    } catch(e){}
+  })();
+</script>
